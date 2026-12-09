@@ -1,0 +1,13 @@
+Acme Corp Travel Policy (Policy TR-204)
+
+Booking
+All business travel must be booked through the Acme travel portal at least 14 days in advance. Economy class is required for flights under 6 hours; premium economy is allowed for longer flights.
+
+Approvals
+Trips for project ZX4471 require director approval and a written cost estimate before booking. International travel requires approval from the employee's VP.
+
+Accommodation
+Hotel stays are reimbursed up to 180 USD per night in standard cities and 250 USD per night in high-cost cities such as London, New York and Singapore.
+
+Per diem
+A daily per diem of 45 USD covers incidental expenses such as local transport and tips. Receipts are not required for per diem amounts.
