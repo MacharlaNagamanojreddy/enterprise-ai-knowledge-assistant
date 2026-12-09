@@ -1,0 +1,5 @@
+IT Security Policy
+
+All laptops must use full disk encryption. Passwords must be at least 14 characters and rotated every 180 days. Report lost or stolen devices to the security team within 1 hour.
+
+Multi-factor authentication is mandatory for email, VPN and all production systems.

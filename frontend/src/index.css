@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-brand-50: #eef2ff;
+  --color-brand-100: #e0e7ff;
+  --color-brand-200: #c7d2fe;
+  --color-brand-300: #a5b4fc;
+  --color-brand-400: #818cf8;
+  --color-brand-500: #6366f1;
+  --color-brand-600: #4f46e5;
+  --color-brand-700: #4338ca;
+  --color-ink: #0f172a;
+}
+
+html, body, #root { height: 100%; }
+body {
+  @apply text-slate-900 antialiased;
+  background-color: var(--color-slate-50);
+  background-image:
+    radial-gradient(900px 480px at 85% -8%, rgb(99 102 241 / 0.10), transparent 60%),
+    radial-gradient(700px 420px at -5% 105%, rgb(168 85 247 / 0.07), transparent 60%);
+  background-attachment: fixed;
+  font-feature-settings: "cv11", "ss01";
+}
+
+/* Thin, unobtrusive scrollbars inside panels */
+.scroll-thin { scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
+
+@keyframes fade-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.animate-fade-in { animation: fade-in 180ms ease-out; }
+
+@keyframes slide-in { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+.animate-slide-in { animation: slide-in 200ms ease-out; }
+
+@keyframes bounce-dot { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+.typing-dot { animation: bounce-dot 1.2s infinite ease-in-out; }
+
+/* Respect users who ask for less motion (WCAG 2.3.3) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ───────────────────────── Dark mode ─────────────────────────
+   Tailwind 4 colours are CSS variables, so remapping the slate scale and the soft tints
+   under .dark themes every component without per-component dark: variants.
+   `.theme-fixed` restores the light palette inside surfaces that are already dark
+   (sidebar, dashboard banner, auth panel) so their text keeps its intended contrast. */
+html.dark {
+  color-scheme: dark;
+  --color-slate-50: #0b1220;
+  --color-slate-100: #162033;
+  --color-slate-200: #223049;
+  --color-slate-300: #2f3e58;
+  --color-slate-400: #56677f;
+  --color-slate-500: #8b9bb3;
+  --color-slate-600: #a6b3c7;
+  --color-slate-700: #c6d0dd;
+  --color-slate-800: #dee5ee;
+  --color-slate-900: #f1f5f9;
+  --color-slate-950: #f8fafc;
+  --color-brand-50: rgb(99 102 241 / 0.16);
+  --color-brand-100: rgb(99 102 241 / 0.24);
+  --color-brand-200: rgb(99 102 241 / 0.38);
+  --color-brand-700: #a5b4fc;
+  --color-emerald-50: rgb(16 185 129 / 0.13);
+  --color-emerald-700: #6ee7b7;
+  --color-red-50: rgb(239 68 68 / 0.14);
+  --color-red-200: rgb(239 68 68 / 0.35);
+  --color-red-600: #f87171;
+  --color-red-700: #fca5a5;
+  --color-amber-50: rgb(245 158 11 / 0.14);
+  --color-amber-200: rgb(245 158 11 / 0.35);
+  --color-amber-700: #fcd34d;
+  --color-amber-800: #fde68a;
+  --color-violet-50: rgb(139 92 246 / 0.16);
+  --color-violet-700: #c4b5fd;
+  --color-blue-50: rgb(59 130 246 / 0.14);
+}
+html.dark .bg-white { background-color: #111a2e; }
+html.dark .bg-white\/10 { background-color: rgb(255 255 255 / 0.1); }
+html.dark input, html.dark textarea, html.dark select { color-scheme: dark; }
+html.dark .shadow-sm, html.dark .shadow-lg, html.dark .shadow-xl { --tw-shadow-color: rgb(0 0 0 / 0.4); }
+html.dark mark { background-color: rgb(245 158 11 / 0.28); color: #fef3c7; }
+
+.theme-fixed {
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cad5e2;
+  --color-slate-400: #90a1b9;
+  --color-slate-500: #62748e;
+  --color-slate-600: #45556c;
+  --color-brand-200: #c7d2fe;
+  --color-brand-700: #4338ca;
+}
+
+/* ───────────────────────── Bold surfaces ───────────────────────── */
+.surface-dark {
+  background-color: #0a0e22;
+  background-image:
+    radial-gradient(600px 320px at 100% 0%, rgb(124 92 255 / 0.45), transparent 65%),
+    radial-gradient(500px 300px at 0% 100%, rgb(59 130 246 / 0.28), transparent 65%),
+    linear-gradient(160deg, #11163a 0%, #0a0e22 70%);
+}
+.sidebar-bg {
+  background-color: #080c1e;
+  background-image:
+    radial-gradient(320px 260px at 0% 0%, rgb(99 102 241 / 0.28), transparent 70%),
+    linear-gradient(180deg, #0d1233 0%, #080c1e 60%);
+}
+.btn-primary {
+  background-image: linear-gradient(180deg, #7478f5 0%, #5348e6 100%);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.25) inset, 0 6px 16px -6px rgb(79 70 229 / 0.7);
+}
+.btn-primary:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+.btn-primary:active:not(:disabled) { transform: translateY(0); }
+.card-lift { transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease; }
+.card-lift:hover { transform: translateY(-2px); border-color: var(--color-brand-200); box-shadow: 0 14px 30px -14px rgb(79 70 229 / 0.35); }
+.text-gradient { background-image: linear-gradient(90deg, #4f46e5, #9333ea 60%, #db2777); -webkit-background-clip: text; background-clip: text; color: transparent; }
+html.dark .text-gradient { background-image: linear-gradient(90deg, #a5b4fc, #d8b4fe 60%, #f9a8d4); }
+.stagger > * { animation: fade-in 320ms ease-out both; }
+.stagger > *:nth-child(2) { animation-delay: 50ms; } .stagger > *:nth-child(3) { animation-delay: 100ms; }
+.stagger > *:nth-child(4) { animation-delay: 150ms; } .stagger > *:nth-child(5) { animation-delay: 200ms; }
+::selection { background: rgb(99 102 241 / 0.25); }
+
+/* ───────────────────────── Glass + motion ───────────────────────── */
+.glass {
+  background-color: rgb(255 255 255 / 0.62);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
+  border: 1px solid rgb(255 255 255 / 0.75);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 10px 34px -18px rgb(49 46 129 / 0.35);
+}
+html.dark .glass {
+  background-color: rgb(20 28 52 / 0.55);
+  border-color: rgb(255 255 255 / 0.08);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 12px 36px -18px rgb(0 0 0 / 0.7);
+}
+.glass-strong { background-color: rgb(255 255 255 / 0.82); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%); }
+html.dark .glass-strong { background-color: rgb(15 22 42 / 0.82); }
+.glass-input { background-color: rgb(255 255 255 / 0.65); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+html.dark .glass-input { background-color: rgb(255 255 255 / 0.05); }
+
+/* Ambient colour blobs that sit behind glass so the blur has something to refract */
+.aurora { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.aurora i { position: absolute; border-radius: 9999px; filter: blur(80px); opacity: .55; animation: drift 22s ease-in-out infinite alternate; }
+.aurora i:nth-child(1) { width: 520px; height: 520px; left: 18%; top: -160px; background: #818cf8; }
+.aurora i:nth-child(2) { width: 460px; height: 460px; right: -120px; top: 28%; background: #c084fc; animation-delay: -7s; }
+.aurora i:nth-child(3) { width: 420px; height: 420px; left: 30%; bottom: -180px; background: #38bdf8; animation-delay: -13s; opacity: .4; }
+html.dark .aurora i { opacity: .22; }
+@keyframes drift { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(60px,-40px,0) scale(1.15); } }
+@keyframes float-y { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.animate-float { animation: float-y 6s ease-in-out infinite; }
+@keyframes pop-in { from { opacity: 0; transform: translateY(16px) scale(.97); } to { opacity: 1; transform: none; } }
+.animate-pop-in { animation: pop-in 600ms cubic-bezier(.2,.8,.2,1) both; }
+@keyframes grid-pan { from { background-position: 0 0; } to { background-position: 40px 40px; } }
+.animate-grid { animation: grid-pan 4s linear infinite; }
+@keyframes shimmer { from { background-position: -200% 0; } to { background-position: 200% 0; } }
+.shimmer-text { background-image: linear-gradient(100deg, #fff 30%, #c7d2fe 45%, #f0abfc 55%, #fff 70%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 5s linear infinite; }
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgb(129 140 248 / .55); } 100% { box-shadow: 0 0 0 14px rgb(129 140 248 / 0); } }
+.pulse-ring { animation: pulse-ring 2.2s ease-out infinite; }
+@keyframes orbit { to { transform: rotate(360deg); } }
+.delay-1 { animation-delay: 120ms; } .delay-2 { animation-delay: 240ms; } .delay-3 { animation-delay: 360ms; } .delay-4 { animation-delay: 480ms; } .delay-5 { animation-delay: 600ms; }
+.auth-stagger > form > * { animation: pop-in 500ms cubic-bezier(.2,.8,.2,1) both; }
+.auth-stagger > form > *:nth-child(1) { animation-delay: 250ms; } .auth-stagger > form > *:nth-child(2) { animation-delay: 330ms; }
+.auth-stagger > form > *:nth-child(3) { animation-delay: 410ms; } .auth-stagger > form > *:nth-child(4) { animation-delay: 490ms; }
+.auth-stagger > form > *:nth-child(5) { animation-delay: 570ms; }
+.glass-menu { background-color: rgb(255 255 255 / 0.96) !important; -webkit-backdrop-filter: blur(28px) saturate(180%); backdrop-filter: blur(28px) saturate(180%); border: 1px solid rgb(99 102 241 / 0.18); }
+html.dark .glass-menu { background-color: rgb(17 26 46 / 0.96) !important; border-color: rgb(255 255 255 / 0.1); }
