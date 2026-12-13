@@ -224,3 +224,7 @@ A five-minute script for interviews. Run `scripts/seed_demo.py` first, then sign
 - httpOnly cookie sessions with refresh tokens; SSO (OIDC/SAML)
 - Object storage (S3/GCS) for uploads, behind the existing `FileStorage` interface
 - Scheduled evaluation runs in CI against a fixed corpus, to catch quality regressions
+
+## License
+
+Released under the [MIT License](LICENSE). Copyright (c) 2026 Macharla Naga Manoj Reddy.
